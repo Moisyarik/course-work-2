@@ -1,0 +1,120 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% ============================================================================
+%  ФУНКЦИОНАЛЬНАЯ СПЕЦИФИКАЦИЯ КУРСОВОЙ РАБОТЫ
+%  «Сервлет для мудрых цитат» (оценка 3)
+%
+%  Компиляция: pdfLaTeX (в Overleaf: Menu -> Compiler -> pdfLaTeX).
+% ============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{cmap}
+\usepackage{textcomp}
+\usepackage{geometry}
+\geometry{left=20mm,right=20mm,top=18mm,bottom=18mm}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep,leftmargin=1.4em}
+\setlist[enumerate]{nosep,leftmargin=1.6em}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue!50!black,
+  linkcolor=blue!50!black
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Функциональная спецификация}\\[0.1cm]
+{\large Курсовая работа «Сервлет для мудрых цитат»}\\[0.2cm]
+{\small Целевая оценка: 3}
+\end{center}
+
+\section{Назначение и сценарий работы}
+
+Веб-приложение на Java Servlet API, которое по запросу браузера выдаёт
+случайную мудрую цитату из коллекции, хранящейся на сервере в текстовом
+файле. Регистрация и вход не требуются: страница доступна любому
+посетителю. Приложение демонстрирует обработку HTTP-запроса сервлетом,
+чтение данных из файла и формирование HTML-страницы.
+
+Сценарий работы:
+\begin{enumerate}
+\item Пользователь открывает главную страницу приложения.
+\item Сервлет обращается к списку цитат, загруженному при старте из файла
+\texttt{data/quotes.txt}.
+\item Из списка выбирается одна случайная цитата.
+\item Браузер отображает текст цитаты и автора (если он указан).
+\item Кнопка «Ещё цитата» повторяет запрос и показывает новую случайную
+цитату (возможен повтор).
+\end{enumerate}
+
+\section{Функциональные требования}
+
+\begin{tabularx}{\textwidth}{@{}cX@{}}
+\toprule
+\textbf{ID} & \textbf{Требование} \\
+\midrule
+F-01 & Главная страница выдаёт случайную цитату из файла. \\
+F-02 & Кнопка «Ещё цитата» запрашивает новую случайную цитату. \\
+F-03 & На странице отображаются текст цитаты и автор, если он указан. \\
+F-04 & Цитаты хранятся в текстовом файле UTF-8; список загружается при
+старте приложения. \\
+F-05 & Если список пуст, выводится сообщение «Пока нет цитат». \\
+F-06 & Если файл отсутствует, он создаётся пустым; страница показывает
+сообщение из F-05. \\
+F-07 & При ошибке чтения файла выводится страница 500, приложение не
+падает. \\
+F-08 & Приложение собирается и запускается из командной строки. \\
+F-09 & После перезапуска список цитат сохраняется. \\
+\bottomrule
+\end{tabularx}
+
+\section{Хранение данных}
+
+Цитаты хранятся в файле \texttt{data/quotes.txt} в кодировке UTF-8.
+Одна строка --- одна цитата. Поля разделены символом \textbar:
+сначала текст цитаты, затем автор. Автор может отсутствовать. Пустые
+строки и строки, начинающиеся с \texttt{\#}, игнорируются. Символ
+\textbar{} внутри текста цитаты не используется.
+
+\begin{quote}
+\small
+\# текст \textbar{} автор\\
+Мы страдаем чаще в воображении, чем в реальности. \textbar{} Сенека\\
+Знание --- сила. \textbar{} Фрэнсис Бэкон
+\end{quote}
+
+Файл читается при старте приложения. Чтобы изменения вступили в силу,
+приложение нужно перезапустить. Если файл отсутствует, приложение
+создаёт пустой файл и показывает сообщение «Пока нет цитат».
+
+\section{Технические рамки}
+
+\begin{itemize}
+\item Java 17 (LTS), Servlet API 4.0 (\texttt{javax.servlet}),
+Apache Tomcat 9.0.
+\item Архитектура: модель \texttt{Quote}, чтение файла
+(\texttt{QuoteRepository} и \texttt{FileQuoteRepository}), сервлет
+\texttt{RandomQuoteServlet}, HTML-представление.
+\item Сборка и запуск: скрипты \texttt{build.bat}/\texttt{run.bat} для
+Windows и \texttt{build.sh}/\texttt{run.sh} для Linux. Приложение
+разворачивается в Tomcat и открывается по адресу
+\texttt{http://localhost:8080/quotes/}.
+\item Интерфейс: HTML5 и CSS, кодировка UTF-8.
+\end{itemize}
+
+\end{document}
