@@ -56,62 +56,36 @@
 цитату (возможен повтор).
 \end{enumerate}
 
-Эскиз запуска из командной строки и главной страницы приведён на
-рисунке~\ref{fig:mockup}.
+Эскиз главной страницы приведён на рисунке~\ref{fig:mockup}.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[font=\small]
-  % Терминал
-  \draw[fill=black!85, draw=black!70] (0,0) rectangle (12,3.4);
-  \draw[fill=black!70, draw=black!60] (0,2.8) rectangle (12,3.4);
-  \fill[red!70!black] (0.4,3.1) circle (0.07);
-  \fill[yellow!80!orange] (0.7,3.1) circle (0.07);
-  \fill[green!55!black] (1.0,3.1) circle (0.07);
-  \node[font=\small, text=white] at (6,3.1) {Командная строка};
-  \node[anchor=west, font=\ttfamily\small, text=white] at (0.4,2.15)
-    {C:\textbackslash{}course-work> run.bat};
-  \node[anchor=west, font=\ttfamily\small, text=gray!40] at (0.4,1.6)
-    {Starting Tomcat...};
-  \node[anchor=west, font=\ttfamily\small, text=white] at (0.4,1.05)
-    {Server started: http://localhost:8080/quotes/};
-  \node[anchor=west, font=\ttfamily\small, text=gray!50] at (0.4,0.5)
-    {Press Ctrl+C to stop.};
-
-  % Переход к браузеру
-  \draw[->, thick] (6,-0.15) -- (6,-0.95)
-    node[midway, right, font=\scriptsize, text=black] {открыть в браузере};
-
   % Окно браузера
-  \begin{scope}[yshift=-7.5cm]
-    \draw[fill=gray!3, draw=gray!50] (0,0) rectangle (12,6.5);
-    \draw[fill=gray!15, draw=gray!40] (0,5.7) rectangle (12,6.5);
-    \fill[red!70!black] (0.4,6.1) circle (0.08);
-    \fill[yellow!80!orange] (0.7,6.1) circle (0.08);
-    \fill[green!55!black] (1.0,6.1) circle (0.08);
-    \draw[rounded corners=2pt, fill=white, draw=gray!40]
-      (1.5,5.85) rectangle (11.2,6.35);
-    \node[anchor=west, font=\scriptsize, text=gray!70!black]
-      at (1.65,6.1) {http://localhost:8080/quotes/};
+  \draw[fill=gray!3, draw=gray!50] (0,0) rectangle (12,6.5);
+  \draw[fill=gray!15, draw=gray!40] (0,5.7) rectangle (12,6.5);
+  \draw[rounded corners=2pt, fill=white, draw=gray!40]
+    (0.5,5.85) rectangle (11.5,6.35);
+  \node[anchor=west, font=\scriptsize, text=gray!70!black]
+    at (0.65,6.1) {http://localhost:8080/quotes/};
 
-    % Заголовок страницы
-    \node[font=\large\bfseries] at (6,5.0) {Мудрые цитаты};
-    \node[font=\scriptsize, text=gray!60!black]
-      at (6,4.6) {случайная цитата из коллекции};
+  % Заголовок страницы
+  \node[font=\large\bfseries] at (6,5.0) {Мудрые цитаты};
+  \node[font=\scriptsize, text=gray!60!black]
+    at (6,4.6) {случайная цитата из коллекции};
 
-    % Карточка цитаты
-    \draw[rounded corners=3pt, fill=gray!8, draw=gray!40]
-      (1.8,1.7) rectangle (10.2,4.1);
-    \node[text width=7.6cm, align=center, font=\small\itshape]
-      at (6,3.25) {«Мы страдаем чаще в воображении, чем в реальности.»};
-    \node[font=\small, text=gray!60!black] at (6,2.25) {--- Сенека};
+  % Карточка цитаты
+  \draw[rounded corners=3pt, fill=gray!8, draw=gray!40]
+    (1.8,1.7) rectangle (10.2,4.1);
+  \node[text width=7.6cm, align=center, font=\small\itshape]
+    at (6,3.25) {«Мы страдаем чаще в воображении, чем в реальности.»};
+  \node[font=\small, text=gray!60!black] at (6,2.25) {--- Сенека};
 
-    % Кнопка
-    \node[rounded corners=2pt, fill=blue!55!black, text=white,
-          inner sep=5pt, minimum width=2.9cm] at (6,0.95) {Ещё цитата};
-  \end{scope}
+  % Кнопка
+  \node[rounded corners=2pt, fill=blue!55!black, text=white,
+        inner sep=5pt, minimum width=2.9cm] at (6,0.95) {Ещё цитата};
 \end{tikzpicture}
-\caption{Эскиз запуска из командной строки и главной страницы}
+\caption{Эскиз главной страницы}
 \label{fig:mockup}
 \end{figure}
 
